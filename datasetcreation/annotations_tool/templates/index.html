@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOLOv5 Dataset Annotation Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+    <!-- Background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <h1>🏷️ YOLOv5 <span>Annotation Tool</span></h1>
+        <p class="subtitle">Draw bounding boxes · Label objects · Train your model</p>
+    </header>
+
+    <main class="layout">
+
+        <!-- ====== LEFT: Canvas ====== -->
+        <section class="canvas-section card">
+            <div class="canvas-toolbar">
+                <span id="imageInfo" class="badge">No image loaded</span>
+                <div class="nav-btns">
+                    <button class="btn-sm" id="prevBtn" disabled>◀ Prev</button>
+                    <span id="imageCounter" class="badge">0 / 0</span>
+                    <button class="btn-sm" id="nextBtn" disabled>Next ▶</button>
+                </div>
+            </div>
+            <div class="canvas-wrapper" id="canvasWrapper">
+                <canvas id="canvas"></canvas>
+                <div class="canvas-placeholder" id="canvasPlaceholder">
+                    <p>📂 Upload images to start annotating</p>
+                </div>
+            </div>
+            <div class="canvas-footer">
+                <span class="hint">Click and drag to draw bounding boxes</span>
+            </div>
+        </section>
+
+        <!-- ====== RIGHT: Controls ====== -->
+        <aside class="controls-panel">
+
+            <!-- Upload -->
+            <div class="card panel-section">
+                <h3>📤 Upload Images</h3>
+                <label class="upload-area" id="uploadArea">
+                    <input type="file" accept="image/*" multiple id="fileInput" hidden />
+                    <span>Click or drag images here</span>
+                </label>
+            </div>
+
+            <!-- Classes -->
+            <div class="card panel-section">
+                <h3>🏷️ Classes</h3>
+                <div class="class-input-row">
+                    <input type="text" id="classInput" placeholder="e.g. person, car …" />
+                    <button class="btn-sm btn-accent" id="addClassBtn">+ Add</button>
+                </div>
+                <div id="classList" class="class-list"></div>
+                <div class="active-class-row">
+                    <label>Active: </label>
+                    <select id="activeClass"><option value="">-- select --</option></select>
+                </div>
+            </div>
+
+            <!-- Bounding Boxes -->
+            <div class="card panel-section">
+                <h3>📦 Annotations <span id="boxCount" class="badge-sm">0</span></h3>
+                <div id="boxList" class="box-list"></div>
+                <button class="btn btn-save" id="saveBtn" disabled>💾 Save Annotations</button>
+            </div>
+
+            <!-- Dataset -->
+            <div class="card panel-section">
+                <h3>📊 Dataset</h3>
+                <div id="statsArea" class="stats-area">Click Refresh to load stats</div>
+                <div class="btn-row">
+                    <button class="btn-sm btn-accent" id="refreshStats">↻ Refresh</button>
+                    <button class="btn btn-prepare" id="prepareBtn">⚙ Prepare Dataset</button>
+                </div>
+            </div>
+
+            <!-- Training -->
+            <div class="card panel-section">
+                <h3>🚀 Training</h3>
+                <button class="btn btn-train" id="trainBtn">▶ Start Training (50 epochs)</button>
+                <div id="trainLog" class="train-log hidden"></div>
+                <div id="trainStatus" class="status-msg"></div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

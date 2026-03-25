@@ -1,0 +1,142 @@
+/* ===================================================================
+   YOLOv5 Annotation Tool — Styles
+   =================================================================== */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --bg:#0b0d17; --surface:rgba(255,255,255,.04); --surface2:rgba(255,255,255,.07);
+    --border:rgba(255,255,255,.08); --text:#e4e5f1; --dim:#9194a8;
+    --accent:#6366f1; --accent-lt:#818cf8; --accent-glow:rgba(99,102,241,.3);
+    --purple:#a855f7; --green:#22c55e; --red:#ef4444; --orange:#f97316;
+    --radius:14px; --radius-sm:8px; --font:"Inter",system-ui,sans-serif;
+    --tr:.22s cubic-bezier(.4,0,.2,1);
+}
+
+html { font-size:15px; }
+body { font-family:var(--font); background:var(--bg); color:var(--text);
+       min-height:100vh; overflow-x:hidden; }
+
+/* BG blobs */
+.bg-blob { position:fixed; border-radius:50%; filter:blur(120px); opacity:.25;
+            pointer-events:none; z-index:0; animation:blobF 20s ease-in-out infinite alternate; }
+.blob-1 { width:500px; height:500px; background:var(--accent); top:-100px; left:-120px; }
+.blob-2 { width:400px; height:400px; background:var(--purple); bottom:-80px; right:-80px; animation-delay:-8s; }
+@keyframes blobF { to { transform:translate(30px,-20px) scale(1.1); } }
+
+/* Header */
+.app-header { position:relative; z-index:1; text-align:center; padding:32px 16px 8px; }
+.app-header h1 { font-size:1.6rem; font-weight:800; }
+.app-header h1 span { background:linear-gradient(135deg,var(--accent),var(--purple));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.subtitle { color:var(--dim); font-size:.85rem; margin-top:4px; }
+
+/* Layout */
+.layout { position:relative; z-index:1; max-width:1400px; margin:20px auto 40px;
+          padding:0 16px; display:grid; grid-template-columns:1fr 340px; gap:18px; align-items:start; }
+@media(max-width:900px) { .layout { grid-template-columns:1fr; } }
+
+/* Card */
+.card { background:var(--surface); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+        border:1px solid var(--border); border-radius:var(--radius); padding:18px;
+        transition:border-color var(--tr); }
+.card:hover { border-color:rgba(255,255,255,.12); }
+
+/* Canvas section */
+.canvas-section { display:flex; flex-direction:column; gap:10px; }
+.canvas-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.nav-btns { display:flex; align-items:center; gap:6px; }
+.canvas-wrapper { position:relative; background:#0a0a14; border-radius:var(--radius-sm);
+                  overflow:hidden; min-height:480px; display:flex; align-items:center; justify-content:center; }
+#canvas { display:block; cursor:crosshair; }
+.canvas-placeholder { position:absolute; color:var(--dim); text-align:center; font-size:.95rem; user-select:none; }
+.canvas-placeholder.hidden { display:none; }
+.canvas-footer { text-align:center; }
+.hint { font-size:.75rem; color:var(--dim); }
+
+/* Badges */
+.badge { font-size:.75rem; padding:3px 10px; border-radius:20px; background:var(--surface2);
+         color:var(--dim); font-weight:500; }
+.badge-sm { font-size:.7rem; padding:1px 7px; border-radius:12px; background:var(--accent);
+            color:#fff; font-weight:600; margin-left:6px; }
+
+/* Controls panel */
+.controls-panel { display:flex; flex-direction:column; gap:14px; }
+.panel-section h3 { font-size:.9rem; font-weight:700; margin-bottom:10px; }
+
+/* Upload */
+.upload-area { display:flex; align-items:center; justify-content:center; padding:22px;
+               border:2px dashed rgba(255,255,255,.12); border-radius:var(--radius-sm);
+               color:var(--dim); font-size:.85rem; cursor:pointer; transition:all var(--tr); }
+.upload-area:hover { border-color:var(--accent-lt); color:var(--accent-lt);
+                     background:rgba(99,102,241,.06); }
+
+/* Class management */
+.class-input-row { display:flex; gap:6px; margin-bottom:8px; }
+.class-input-row input { flex:1; padding:7px 10px; border:1px solid var(--border); border-radius:var(--radius-sm);
+                         background:var(--surface2); color:var(--text); font-family:var(--font); font-size:.82rem; }
+.class-input-row input:focus { outline:none; border-color:var(--accent); }
+.class-list { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; }
+.class-tag { display:flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px;
+             font-size:.75rem; font-weight:600; color:#fff; cursor:default; }
+.class-tag .del { cursor:pointer; opacity:.7; margin-left:2px; }
+.class-tag .del:hover { opacity:1; }
+.active-class-row { display:flex; align-items:center; gap:8px; }
+.active-class-row label { font-size:.8rem; color:var(--dim); }
+.active-class-row select { flex:1; padding:5px 8px; border:1px solid var(--border); border-radius:var(--radius-sm);
+                           background:var(--surface2); color:var(--text); font-family:var(--font); font-size:.82rem; }
+
+/* Box list */
+.box-list { max-height:180px; overflow-y:auto; margin-bottom:8px; display:flex; flex-direction:column; gap:4px; }
+.box-item { display:flex; align-items:center; justify-content:space-between; padding:5px 10px;
+            border-radius:var(--radius-sm); background:var(--surface2); font-size:.78rem; }
+.box-item .box-label { display:flex; align-items:center; gap:6px; }
+.box-item .box-color { width:10px; height:10px; border-radius:50%; }
+.box-item .box-del { cursor:pointer; color:var(--red); font-weight:700; opacity:.7; }
+.box-item .box-del:hover { opacity:1; }
+
+/* Stats */
+.stats-area { font-size:.78rem; color:var(--dim); line-height:1.6; padding:6px 0; }
+.btn-row { display:flex; gap:6px; }
+
+/* Training log */
+.train-log { max-height:200px; overflow-y:auto; background:#0a0a14; border-radius:var(--radius-sm);
+             padding:10px; font-family:monospace; font-size:.72rem; color:var(--dim);
+             margin-top:8px; white-space:pre-wrap; word-break:break-all; }
+.train-log.hidden { display:none; }
+.status-msg { font-size:.8rem; margin-top:6px; }
+.status-msg.ok { color:var(--green); }
+.status-msg.err { color:var(--red); }
+
+/* Buttons */
+.btn, .btn-sm { border:none; border-radius:var(--radius-sm); font-family:var(--font);
+                cursor:pointer; transition:all var(--tr); color:#fff; font-weight:600; }
+.btn { padding:10px 16px; font-size:.82rem; width:100%; }
+.btn-sm { padding:6px 12px; font-size:.75rem; }
+.btn:disabled, .btn-sm:disabled { opacity:.35; cursor:not-allowed; }
+
+.btn-accent, .btn-save { background:linear-gradient(135deg,var(--accent),var(--purple));
+                         box-shadow:0 3px 16px var(--accent-glow); }
+.btn-save:not(:disabled):hover { transform:translateY(-1px); box-shadow:0 6px 24px var(--accent-glow); }
+.btn-prepare { background:linear-gradient(135deg,#0ea5e9,var(--accent)); flex:1; }
+.btn-train { background:linear-gradient(135deg,var(--green),#16a34a);
+             box-shadow:0 3px 16px rgba(34,197,94,.25); }
+.btn-train:not(:disabled):hover { transform:translateY(-1px); }
+
+/* Toast */
+.toast-container { position:fixed; bottom:20px; right:20px; z-index:1000; display:flex;
+                   flex-direction:column-reverse; gap:8px; }
+.toast { padding:12px 20px; border-radius:var(--radius-sm); font-size:.82rem; font-weight:500;
+         color:#fff; backdrop-filter:blur(12px); box-shadow:0 6px 28px rgba(0,0,0,.4);
+         animation:toastIn .3s ease-out; max-width:340px; }
+.toast.success { background:rgba(34,197,94,.85); }
+.toast.error   { background:rgba(239,68,68,.85); }
+.toast.info    { background:rgba(99,102,241,.85); }
+@keyframes toastIn { from { opacity:0; transform:translateY(12px) scale(.96); }
+                     to   { opacity:1; transform:translateY(0) scale(1); } }
+.toast.fade-out { animation:toastOut .25s ease-in forwards; }
+@keyframes toastOut { to { opacity:0; transform:translateY(8px) scale(.96); } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:4px; }

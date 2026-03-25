@@ -1,0 +1,5 @@
+train: C:\kesavan\demo\datasetcreation\images\train
+val: C:\kesavan\demo\datasetcreation\images\val
+
+nc: 1
+names: ['person']

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="YOLOv5 Object Detection — Upload images or videos and detect objects in real time." />
+    <title>YOLOv5 Object Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+    <!-- ===== Background blobs ===== -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- ===== Header ===== -->
+    <header class="app-header">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+                <rect x="2" y="2" width="20" height="20" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+            <h1>YOLO<span>v5</span> Detector</h1>
+        </div>
+        <p class="subtitle">Real-time object detection powered by YOLOv5</p>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main class="container">
+
+        <!-- ---- Controls Card ---- -->
+        <section class="card controls-card" id="controlsCard">
+            <h2>Upload &amp; Detect</h2>
+
+            <div class="upload-group">
+                <label class="upload-btn" id="imageUploadBtn">
+                    <input type="file" accept="image/*" id="imageInput" hidden />
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    Upload Image
+                </label>
+
+                <label class="upload-btn" id="videoUploadBtn">
+                    <input type="file" accept="video/*" id="videoInput" hidden />
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    Upload Video
+                </label>
+            </div>
+
+            <!-- Image: single Detect button -->
+            <div class="action-group hidden" id="imageActions">
+                <button class="btn btn-start" id="detectBtn" style="width:100%;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    Detect
+                </button>
+            </div>
+
+            <!-- Video: Start + Stop buttons -->
+            <div class="action-group hidden" id="videoActions">
+                <button class="btn btn-start" id="startBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Start Detection
+                </button>
+                <button class="btn btn-stop" id="stopBtn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                    Stop Detection
+                </button>
+            </div>
+
+            <p class="status-text" id="statusText">No file uploaded yet.</p>
+        </section>
+
+        <!-- ---- Display Card ---- -->
+        <section class="card display-card" id="displayCard">
+            <!-- Placeholder -->
+            <div class="placeholder" id="placeholder">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <p>Upload an image or video to get started</p>
+            </div>
+
+            <!-- Image display -->
+            <img id="displayImage" class="display-media hidden" alt="Detection result" />
+
+            <!-- Video display (original preview) -->
+            <video id="displayVideo" class="display-media hidden" controls></video>
+
+            <!-- MJPEG stream (detection) -->
+            <img id="streamImage" class="display-media hidden" alt="Video detection stream" />
+
+            <!-- Loading overlay -->
+            <div class="loading-overlay hidden" id="loadingOverlay">
+                <div class="spinner"></div>
+                <p>Processing…</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Toast container ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
